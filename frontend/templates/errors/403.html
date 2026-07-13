@@ -1,0 +1,152 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Access Denied - {{ app_name }}{% endblock %}
+
+{% block styles %}
+<style>
+    .error-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--page-bg, #f8fafc);
+        padding: 40px 20px;
+    }
+    
+    .error-container {
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .error-code {
+        font-size: 120px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #eab308, #f59e0b);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
+        margin-bottom: 16px;
+        letter-spacing: -4px;
+    }
+    
+    .error-icon {
+        font-size: 80px;
+        color: #eab308;
+        margin-bottom: 20px;
+        display: block;
+    }
+    
+    .error-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text-color, #1a1a2e);
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+    }
+    
+    .error-description {
+        font-size: 18px;
+        color: var(--text-muted, #6c757d);
+        margin-bottom: 32px;
+        line-height: 1.6;
+    }
+    
+    .error-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .error-actions .btn {
+        padding: 12px 32px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 15px;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .error-actions .btn-primary {
+        background: #6366f1;
+        border: none;
+        color: white;
+    }
+    
+    .error-actions .btn-primary:hover {
+        background: #4f46e5;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+    }
+    
+    .error-actions .btn-outline {
+        background: transparent;
+        border: 1px solid var(--border-color, #e5e7eb);
+        color: var(--text-color, #1a1a2e);
+    }
+    
+    .error-actions .btn-outline:hover {
+        border-color: #6366f1;
+        color: #6366f1;
+        background: rgba(99, 102, 241, 0.05);
+        transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+        .error-code {
+            font-size: 80px;
+        }
+        .error-title {
+            font-size: 24px;
+        }
+        .error-description {
+            font-size: 16px;
+        }
+        .error-actions .btn {
+            padding: 10px 24px;
+            font-size: 14px;
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <div class="error-container">
+        <div data-aos="fade-up" data-aos-duration="800">
+            <i class="bi bi-shield-lock error-icon"></i>
+            <div class="error-code">403</div>
+            <h1 class="error-title">Access Denied</h1>
+            <p class="error-description">
+                You don't have permission to access this page. Please contact your administrator.
+            </p>
+        </div>
+        
+        <div class="error-actions" data-aos="fade-up" data-aos-delay="200">
+            <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">
+                <i class="bi bi-house"></i> Return Dashboard
+            </a>
+            <a href="javascript:history.back()" class="btn btn-outline">
+                <i class="bi bi-arrow-left"></i> Go Back
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    AOS.init({
+        duration: 800,
+        once: true,
+        easing: 'ease-out'
+    });
+</script>
+{% endblock %}

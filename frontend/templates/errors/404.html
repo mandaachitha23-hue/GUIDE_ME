@@ -1,0 +1,247 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Page Not Found - {{ app_name }}{% endblock %}
+
+{% block styles %}
+<style>
+    .error-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--page-bg, #f8fafc);
+        padding: 40px 20px;
+    }
+    
+    .error-container {
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .error-code {
+        font-size: 120px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+         background-clip: text;
+        -webkit-background-clip: text;
+        line-height: 1;
+        margin-bottom: 16px;
+        letter-spacing: -4px;
+    }
+    
+    .error-icon {
+        font-size: 80px;
+        color: #6366f1;
+        margin-bottom: 20px;
+        display: block;
+    }
+    
+    .error-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text-color, #1a1a2e);
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+    }
+    
+    .error-description {
+        font-size: 18px;
+        color: var(--text-muted, #6c757d);
+        margin-bottom: 32px;
+        line-height: 1.6;
+    }
+    
+    .error-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+    }
+    
+    .error-actions .btn {
+        padding: 12px 32px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 15px;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .error-actions .btn-primary {
+        background: #6366f1;
+        border: none;
+        color: white;
+    }
+    
+    .error-actions .btn-primary:hover {
+        background: #4f46e5;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+    }
+    
+    .error-actions .btn-outline {
+        background: transparent;
+        border: 1px solid var(--border-color, #e5e7eb);
+        color: var(--text-color, #1a1a2e);
+    }
+    
+    .error-actions .btn-outline:hover {
+        border-color: #6366f1;
+        color: #6366f1;
+        background: rgba(99, 102, 241, 0.05);
+        transform: translateY(-2px);
+    }
+    
+    .error-suggestions {
+        text-align: left;
+        padding: 24px 32px;
+        background: var(--card-bg, #ffffff);
+        border-radius: 16px;
+        border: 1px solid var(--border-color, #e5e7eb);
+        margin-top: 24px;
+    }
+    
+    .error-suggestions h4 {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-color, #1a1a2e);
+        margin-bottom: 12px;
+    }
+    
+    .error-suggestions ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .error-suggestions li {
+        padding: 6px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--text-muted, #6c757d);
+    }
+    
+    .error-suggestions li i {
+        color: #6366f1;
+        font-size: 16px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .error-suggestions li a {
+        color: #6366f1;
+        text-decoration: none;
+    }
+    
+    .error-suggestions li a:hover {
+        text-decoration: underline;
+    }
+    
+    @media (max-width: 768px) {
+        .error-code {
+            font-size: 80px;
+        }
+        .error-title {
+            font-size: 24px;
+        }
+        .error-description {
+            font-size: 16px;
+        }
+        .error-actions .btn {
+            padding: 10px 24px;
+            font-size: 14px;
+            width: 100%;
+            justify-content: center;
+        }
+        .error-suggestions {
+            padding: 16px 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <div class="error-container">
+        <div data-aos="fade-up" data-aos-duration="800">
+            <i class="bi bi-exclamation-triangle error-icon"></i>
+            <div class="error-code">404</div>
+            <h1 class="error-title">Page Not Found</h1>
+            <p class="error-description">
+                Oops! The page you're looking for doesn't exist or has been moved.
+                Let's get you back on track.
+            </p>
+        </div>
+        
+        <div class="error-actions" data-aos="fade-up" data-aos-delay="200">
+            <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">
+                <i class="bi bi-house"></i> Back to Dashboard
+            </a>
+            <a href="javascript:history.back()" class="btn btn-outline">
+                <i class="bi bi-arrow-left"></i> Go Back
+            </a>
+        </div>
+        
+        <div class="error-suggestions" data-aos="fade-up" data-aos-delay="300">
+            <h4>Try these helpful links:</h4>
+            <ul>
+                <li>
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <a href="{{ url_for('dashboard.index') }}">Dashboard</a> - Your wellness overview
+                </li>
+                <li>
+                    <i class="bi bi-heart-pulse"></i>
+                    <a href="{{ url_for('wellness.index') }}">Wellness</a> - Track your wellness metrics
+                </li>
+                <li>
+                    <i class="bi bi-emoji-smile"></i>
+                    <a href="{{ url_for('analytics.mood') }}">Mood</a> - Check your mood analytics
+                </li>
+                <li>
+                    <i class="bi bi-gear"></i>
+                    <a href="{{ url_for('settings.index') }}">Settings</a> - Configure your preferences
+                </li>
+                <li>
+                    <i class="bi bi-question-circle"></i>
+                    <a href="#" onclick="showToast('info', 'Help Center coming soon!')">Help Center</a> - Get support
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Initialize animations
+    AOS.init({
+        duration: 800,
+        once: true,
+        easing: 'ease-out'
+    });
+    
+    function showToast(type, message) {
+        Toastify({
+            text: message,
+            duration: 3000,
+            gravity: 'bottom',
+            position: 'right',
+            style: {
+                background: type === 'success' ? '#22c55e' : 
+                         type === 'error' ? '#ef4444' : 
+                         type === 'warning' ? '#eab308' : '#6366f1',
+                borderRadius: '12px',
+                boxShadow: '0 10px 40px rgba(0,0,0,0.15)',
+                padding: '12px 20px'
+            }
+        }).showToast();
+    }
+</script>
+{% endblock %}

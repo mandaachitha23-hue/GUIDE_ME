@@ -1,0 +1,154 @@
+# Backup your current app.py first
+
+
+# Create new app.py without environment variables
+
+"""
+GUIDE ME - Frontend Application
+Simplified version without environment variables
+"""
+
+from flask import Flask, render_template, session, jsonify
+from flask_cors import CORS
+from flask_session import Session
+import os
+
+# Create Flask app
+app = Flask(
+    __name__,
+    template_folder="templates",
+    static_folder="static"
+)
+
+# Configuration (hardcoded - no .env needed)
+app.config.update(
+    SECRET_KEY="dev-secret-key-12345",
+    SESSION_TYPE="filesystem",
+    SESSION_PERMANENT=False,
+    SESSION_USE_SIGNER=True,
+    DEBUG=True,
+    ENV="development"
+)
+
+# Initialize extensions
+Session(app)
+CORS(app)
+
+# ===== ROUTES =====
+
+@app.route("/")
+def index():
+    """Homepage - Landing page"""
+    return render_template("pages/index.html")
+
+@app.route("/health")
+def health():
+    """Health check endpoint"""
+    return jsonify({
+        "status": "healthy",
+        "message": "GUIDE ME is running!",
+        "version": "1.0.0"
+    })
+
+# ===== AUTH ROUTES =====
+
+@app.route("/auth/login")
+def login():
+    """Login page"""
+    return render_template("auth/login.html")
+
+@app.route("/auth/register")
+def register():
+    """Register page"""
+    return render_template("auth/register.html")
+
+@app.route("/auth/forgot-password")
+def forgot_password():
+    """Forgot password page"""
+    return render_template("auth/forgot_password.html")
+
+# ===== DASHBOARD ROUTES =====
+
+@app.route("/dashboard")
+def dashboard():
+    """Dashboard page"""
+    return render_template("dashboard/index.html")
+
+# ===== WELLNESS ROUTES =====
+
+@app.route("/wellness")
+def wellness():
+    """Wellness page"""
+    return render_template("wellness/index.html")
+
+# ===== ANALYTICS ROUTES =====
+
+@app.route("/analytics")
+def analytics():
+    """Analytics page"""
+    return render_template("analytics/index.html")
+
+# ===== PROFILE ROUTES =====
+
+@app.route("/profile")
+def profile():
+    """Profile page"""
+    return render_template("profile/index.html")
+
+@app.route("/profile/edit")
+def profile_edit():
+    """Edit profile page"""
+    return render_template("profile/edit.html")
+
+# ===== SETTINGS ROUTES =====
+
+@app.route("/settings")
+def settings():
+    """Settings page"""
+    return render_template("settings/index.html")
+
+# ===== ADMIN ROUTES =====
+
+@app.route("/admin")
+def admin():
+    """Admin dashboard"""
+    return render_template("admin/index.html")
+
+@app.route("/admin/users")
+def admin_users():
+    """Admin users page"""
+    return render_template("admin/users.html")
+
+@app.route("/admin/system")
+def admin_system():
+    """Admin system page"""
+    return render_template("admin/system.html")
+
+# ===== NOTIFICATIONS ROUTES =====
+
+@app.route("/notifications")
+def notifications():
+    """Notifications page"""
+    return render_template("notifications/index.html")
+
+# ===== ERROR HANDLERS =====
+
+@app.errorhandler(404)
+def not_found(error):
+    return render_template("errors/404.html"), 404
+
+@app.errorhandler(500)
+def server_error(error):
+    return render_template("errors/500.html"), 500
+
+@app.errorhandler(403)
+def forbidden(error):
+    return render_template("errors/403.html"), 403
+
+if __name__ == "__main__":
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=True
+    )
+

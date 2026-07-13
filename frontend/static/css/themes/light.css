@@ -1,0 +1,91 @@
+/**
+ * GUIDE ME - Light Theme
+ * Enterprise light theme with accessibility in mind
+ * Version: 1.0.0
+ */
+
+:root {
+    /* Light Theme Colors */
+    --theme-bg: #ffffff;
+    --theme-bg-secondary: #f8fafc;
+    --theme-bg-tertiary: #f1f5f9;
+    
+    --theme-text: #0f172a;
+    --theme-text-secondary: #475569;
+    --theme-text-muted: #94a3b8;
+    
+    --theme-border: #e2e8f0;
+    --theme-border-light: #f1f5f9;
+    
+    --theme-shadow: rgba(0, 0, 0, 0.05);
+    --theme-shadow-lg: rgba(0, 0, 0, 0.1);
+    
+    --theme-card-bg: #ffffff;
+    --theme-card-hover: #f8fafc;
+    
+    --theme-input-bg: #f8fafc;
+    --theme-input-border: #e2e8f0;
+    --theme-input-focus: #6366f1;
+    
+    /* Override main variables */
+    --bg-color: var(--theme-bg);
+    --bg-secondary: var(--theme-bg-secondary);
+    --bg-tertiary: var(--theme-bg-tertiary);
+    --text-color: var(--theme-text);
+    --text-muted: var(--theme-text-secondary);
+    --text-light: var(--theme-text-muted);
+    --border-color: var(--theme-border);
+    --shadow-color: var(--theme-shadow);
+    --shadow-lg: var(--theme-shadow-lg);
+    --card-bg: var(--theme-card-bg);
+    --input-bg: var(--theme-input-bg);
+    --input-border: var(--theme-input-border);
+    --input-focus: var(--theme-input-focus);
+    
+    /* Sidebar Light Overrides */
+    --sidebar-bg: #f8fafc;
+    --sidebar-text: #0f172a;
+    --sidebar-text-muted: rgba(15, 23, 42, 0.5);
+    --sidebar-border: rgba(0, 0, 0, 0.05);
+    --sidebar-hover-bg: rgba(0, 0, 0, 0.03);
+    --sidebar-active-bg: rgba(99, 102, 241, 0.08);
+    
+    /* Navbar Light */
+    --navbar-bg: rgba(255, 255, 255, 0.95);
+    --navbar-border: rgba(0, 0, 0, 0.05);
+    
+    /* Scrollbar Light */
+    --scrollbar-track: #f1f1f1;
+    --scrollbar-thumb: #c1c1c1;
+}
+
+/* Light theme specific adjustments */
+.disclaimer-banner {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+/* Light theme card hover */
+.card-glass:hover {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Light theme input focus */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Light theme selection */
+::selection {
+    background: var(--primary-color);
+    color: white;
+}
+
+::-moz-selection {
+    background: var(--primary-color);
+    color: white;
+}

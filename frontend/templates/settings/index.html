@@ -1,0 +1,570 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Settings - {{ app_name }}{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block page_subtitle %}Manage your account preferences and application settings.{% endblock %}
+
+{% block page_actions %}
+<button class="btn btn-outline" onclick="resetSettings()">
+    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Defaults
+</button>
+<button class="btn btn-primary" onclick="saveSettings()">
+    <i class="bi bi-check2 me-1"></i> Save Changes
+</button>
+{% endblock %}
+
+{% block page_styles %}
+<style>
+    .settings-nav {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+        padding: 4px;
+        background: var(--bg-tertiary, #f3f4f6);
+        border-radius: 12px;
+    }
+    
+    .settings-nav .nav-btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-muted, #6c757d);
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        flex: 1;
+        min-width: 100px;
+        text-align: center;
+    }
+    
+    .settings-nav .nav-btn:hover {
+        color: var(--text-color, #1a1a2e);
+        background: rgba(255, 255, 255, 0.5);
+    }
+    
+    .settings-nav .nav-btn.active {
+        background: var(--card-bg, #ffffff);
+        color: var(--primary-color, #6366f1);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    
+    .settings-panel {
+        display: none;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    .settings-panel.active {
+        display: block;
+    }
+    
+    .setting-group {
+        background: var(--card-bg, #ffffff);
+        border-radius: 16px;
+        padding: 24px;
+        border: 1px solid var(--border-color, #e5e7eb);
+        margin-bottom: 20px;
+    }
+    
+    .setting-group .group-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-color, #1a1a2e);
+        margin-bottom: 4px;
+    }
+    
+    .setting-group .group-desc {
+        font-size: 14px;
+        color: var(--text-muted, #6c757d);
+        margin-bottom: 16px;
+    }
+    
+    .setting-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-color, #f3f4f6);
+    }
+    
+    .setting-row:last-child {
+        border-bottom: none;
+    }
+    
+    .setting-row .setting-info {
+        flex: 1;
+    }
+    
+    .setting-row .setting-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-color, #1a1a2e);
+    }
+    
+    .setting-row .setting-desc {
+        font-size: 13px;
+        color: var(--text-muted, #6c757d);
+    }
+    
+    .setting-row .setting-control {
+        margin-left: 16px;
+        flex-shrink: 0;
+    }
+    
+    /* Toggle Switch */
+    .toggle-switch {
+        position: relative;
+        width: 48px;
+        height: 28px;
+        flex-shrink: 0;
+    }
+    
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+    
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #d1d5db;
+        border-radius: 50px;
+        transition: 0.3s;
+    }
+    
+    .toggle-slider::before {
+        content: '';
+        position: absolute;
+        height: 20px;
+        width: 20px;
+        left: 4px;
+        bottom: 4px;
+        background: white;
+        border-radius: 50%;
+        transition: 0.3s;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .toggle-switch input:checked + .toggle-slider {
+        background: #6366f1;
+    }
+    
+    .toggle-switch input:checked + .toggle-slider::before {
+        transform: translateX(20px);
+    }
+    
+    .toggle-switch input:focus-visible + .toggle-slider {
+        outline: 2px solid #6366f1;
+        outline-offset: 2px;
+    }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<!-- Settings Navigation -->
+<nav class="settings-nav" role="tablist">
+    <button class="nav-btn active" data-panel="profile" role="tab">
+        <i class="bi bi-person me-1"></i> Profile
+    </button>
+    <button class="nav-btn" data-panel="preferences" role="tab">
+        <i class="bi bi-sliders2 me-1"></i> Preferences
+    </button>
+    <button class="nav-btn" data-panel="notifications" role="tab">
+        <i class="bi bi-bell me-1"></i> Notifications
+    </button>
+    <button class="nav-btn" data-panel="security" role="tab">
+        <i class="bi bi-shield-lock me-1"></i> Security
+    </button>
+    <button class="nav-btn" data-panel="wellness" role="tab">
+        <i class="bi bi-heart-pulse me-1"></i> Wellness
+    </button>
+</nav>
+
+<!-- Profile Settings -->
+<div class="settings-panel active" id="panel-profile" role="tabpanel">
+    <div class="setting-group">
+        <h5 class="group-title">Personal Information</h5>
+        <p class="group-desc">Update your personal details and contact information.</p>
+        
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" value="{{ current_user.name|default('John Doe') }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" value="{{ current_user.email|default('john@example.com') }}">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Bio</label>
+                <textarea class="form-control" rows="2" placeholder="Tell us about yourself...">Wellness enthusiast and productivity seeker.</textarea>
+            </div>
+        </div>
+    </div>
+    
+    <div class="setting-group">
+        <h5 class="group-title">Avatar</h5>
+        <p class="group-desc">Choose your profile picture.</p>
+        <div class="d-flex align-items-center gap-3">
+            <img src="{{ current_user.avatar|default('https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff&size=80') }}" 
+                 alt="Avatar" class="rounded-circle" style="width:64px;height:64px;object-fit:cover;">
+            <div>
+                <button class="btn btn-primary btn-sm">Upload New</button>
+                <button class="btn btn-outline btn-sm">Remove</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Preferences Settings -->
+<div class="settings-panel" id="panel-preferences" role="tabpanel">
+    <div class="setting-group">
+        <h5 class="group-title">Appearance</h5>
+        <p class="group-desc">Customize how GUIDE ME looks and feels.</p>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Dark Mode</div>
+                <div class="setting-desc">Switch between light and dark themes.</div>
+            </div>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="darkModeToggle" {% if theme == 'dark' %}checked{% endif %}>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Animations</div>
+                <div class="setting-desc">Enable smooth animations throughout the app.</div>
+            </div>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Compact Mode</div>
+                <div class="setting-desc">Reduce spacing for a more compact layout.</div>
+            </div>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+    
+    <div class="setting-group">
+        <h5 class="group-title">Language</h5>
+        <p class="group-desc">Choose your preferred language.</p>
+        <select class="form-select" style="max-width:300px;">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+        </select>
+    </div>
+</div>
+
+<!-- Notifications Settings -->
+<div class="settings-panel" id="panel-notifications" role="tabpanel">
+    <div class="setting-group">
+        <h5 class="group-title">Notification Preferences</h5>
+        <p class="group-desc">Manage how and when you receive notifications.</p>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Wellness Reminders</div>
+                <div class="setting-desc">Daily reminders to log your wellness.</div>
+            </div>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Goal Achievements</div>
+                <div class="setting-desc">Celebrate when you reach your wellness goals.</div>
+            </div>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">AI Recommendations</div>
+                <div class="setting-desc">Receive personalized AI wellness insights.</div>
+            </div>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Stress Alerts</div>
+                <div class="setting-desc">Get notified when stress levels are elevated.</div>
+            </div>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Email Notifications</div>
+                <div class="setting-desc">Receive notifications via email.</div>
+            </div>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Security Settings -->
+<div class="settings-panel" id="panel-security" role="tabpanel">
+    <div class="setting-group">
+        <h5 class="group-title">Password</h5>
+        <p class="group-desc">Change your password to keep your account secure.</p>
+        
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Current Password</label>
+                <input type="password" class="form-control" placeholder="Enter current password">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">New Password</label>
+                <input type="password" class="form-control" placeholder="Enter new password">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" class="form-control" placeholder="Confirm new password">
+            </div>
+            <div class="col-12">
+                <button class="btn btn-primary">Update Password</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="setting-group">
+        <h5 class="group-title">Two-Factor Authentication</h5>
+        <p class="group-desc">Add an extra layer of security to your account.</p>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">2FA Status</div>
+                <div class="setting-desc">Currently <span class="text-muted">disabled</span></div>
+            </div>
+            <div class="setting-control">
+                <button class="btn btn-outline-primary">Enable 2FA</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="setting-group">
+        <h5 class="group-title">Sessions</h5>
+        <p class="group-desc">Manage your active sessions and devices.</p>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Chrome - Windows</div>
+                <div class="setting-desc">Active now • IP: 192.168.1.1</div>
+            </div>
+            <div class="setting-control">
+                <button class="btn btn-outline-danger btn-sm">Revoke</button>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Safari - iPhone</div>
+                <div class="setting-desc">2 hours ago • IP: 192.168.1.2</div>
+            </div>
+            <div class="setting-control">
+                <button class="btn btn-outline-danger btn-sm">Revoke</button>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Firefox - Mac</div>
+                <div class="setting-desc">Yesterday • IP: 192.168.1.3</div>
+            </div>
+            <div class="setting-control">
+                <button class="btn btn-outline-danger btn-sm">Revoke</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Wellness Settings -->
+<div class="settings-panel" id="panel-wellness" role="tabpanel">
+    <div class="setting-group">
+        <h5 class="group-title">Wellness Goals</h5>
+        <p class="group-desc">Set and manage your wellness goals.</p>
+        
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Daily Meditation Goal</label>
+                <input type="number" class="form-control" value="10" min="1" max="60">
+                <span class="form-text">Minutes per day</span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Steps Goal</label>
+                <input type="number" class="form-control" value="10000" min="1000" max="50000">
+                <span class="form-text">Steps per day</span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Sleep Goal</label>
+                <input type="number" class="form-control" value="8" min="4" max="12" step="0.5">
+                <span class="form-text">Hours per night</span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Water Intake Goal</label>
+                <input type="number" class="form-control" value="2" min="1" max="5" step="0.1">
+                <span class="form-text">Liters per day</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="setting-group">
+        <h5 class="group-title">Data & Privacy</h5>
+        <p class="group-desc">Manage your wellness data and privacy settings.</p>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Data Sharing</div>
+                <div class="setting-desc">Allow anonymized data for research purposes.</div>
+            </div>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Export Data</div>
+                <div class="setting-desc">Download your wellness data as a JSON file.</div>
+            </div>
+            <div class="setting-control">
+                <button class="btn btn-outline btn-sm">Export</button>
+            </div>
+        </div>
+        
+        <div class="setting-row">
+            <div class="setting-info">
+                <div class="setting-label">Delete Data</div>
+                <div class="setting-desc text-danger">Permanently delete all your wellness data.</div>
+            </div>
+            <div class="setting-control">
+                <button class="btn btn-outline-danger btn-sm">Delete All</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Settings navigation tabs
+        const navBtns = document.querySelectorAll('.settings-nav .nav-btn');
+        const panels = document.querySelectorAll('.settings-panel');
+        
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                navBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding panel
+                const panelId = this.dataset.panel;
+                panels.forEach(p => p.classList.remove('active'));
+                document.getElementById('panel-' + panelId).classList.add('active');
+            });
+        });
+        
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('change', function() {
+                if (window.guideMe && window.guideMe.theme) {
+                    window.guideMe.theme.set(this.checked ? 'dark' : 'light');
+                }
+                Toastify({
+                    text: this.checked ? '🌙 Dark mode enabled' : '☀️ Light mode enabled',
+                    duration: 2000,
+                    style: {
+                        background: '#6366f1',
+                        borderRadius: '12px'
+                    }
+                }).showToast();
+            });
+        }
+    });
+    
+    // Save settings
+    function saveSettings() {
+        Toastify({
+            text: '✅ Settings saved successfully!',
+            duration: 3000,
+            style: {
+                background: '#22c55e',
+                borderRadius: '12px'
+            }
+        }).showToast();
+    }
+    
+    // Reset settings
+    function resetSettings() {
+        if (confirm('Are you sure you want to reset all settings to defaults?')) {
+            Toastify({
+                text: '⚠️ Settings reset to defaults',
+                duration: 3000,
+                style: {
+                    background: '#eab308',
+                    borderRadius: '12px'
+                }
+            }).showToast();
+        }
+    }
+</script>
+{% endblock %}
