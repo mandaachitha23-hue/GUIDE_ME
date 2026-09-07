@@ -1,0 +1,425 @@
+
+.life-balance-page {
+  width: 100%;
+}
+
+.balance-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.balance-score-card {
+  min-height: 255px;
+}
+
+.balance-score-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.balance-score-layout h2 {
+  margin: 8px 0;
+  color: #25322d;
+  font-size: 25px;
+  letter-spacing: -0.025em;
+}
+
+.dark .balance-score-layout h2 {
+  color: #e5ece8;
+}
+
+.balance-score-layout p {
+  max-width: 540px;
+  margin: 0;
+  color: #7d8984;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.balance-trend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 17px;
+  color: #538766;
+  font-size: 11px;
+}
+
+.balance-trend span {
+  color: #89948f;
+}
+
+.balance-radar-card {
+  min-height: 255px;
+}
+
+.balance-radar {
+  position: relative;
+  width: 210px;
+  height: 190px;
+  margin: 8px auto 0;
+}
+
+.balance-radar-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.radar-outline {
+  fill: none;
+  stroke: #dce5df;
+  stroke-width: 0.8;
+}
+
+.radar-inner {
+  fill: none;
+  stroke: #e9efeb;
+  stroke-width: 0.7;
+}
+
+.radar-axis {
+  stroke: #e6ece8;
+  stroke-width: 0.6;
+}
+
+.radar-value {
+  fill: #9fc1aa;
+  fill-opacity: 0.42;
+  stroke: #609274;
+  stroke-width: 1.2;
+}
+
+.radar-point {
+  fill: #5d8d6d;
+}
+
+.dark .radar-outline {
+  stroke: #3c4842;
+}
+
+.dark .radar-inner,
+.dark .radar-axis {
+  stroke: #303a36;
+}
+
+.dark .radar-value {
+  fill: #668e73;
+  fill-opacity: 0.32;
+  stroke: #82ad91;
+}
+
+.dark .radar-point {
+  fill: #89b497;
+}
+
+.radar-label {
+  position: absolute;
+  color: #8b9691;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.radar-top {
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.radar-right {
+  top: 35px;
+  right: -8px;
+}
+
+.radar-bottom-right {
+  right: 6px;
+  bottom: 7px;
+}
+
+.radar-bottom-left {
+  left: 12px;
+  bottom: 7px;
+}
+
+.radar-left {
+  top: 35px;
+  left: -8px;
+}
+
+.balance-area-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.balance-area-card {
+  padding: 17px;
+  border: 1px solid #e3ebe6;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.dark .balance-area-card {
+  border-color: #303a36;
+  background: #202824;
+}
+
+.balance-area-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.balance-area-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf5f0;
+  color: #59896a;
+}
+
+.dark .balance-area-icon {
+  background: #29352f;
+  color: #9bbba5;
+}
+
+.balance-area-card h3 {
+  margin: 17px 0 12px;
+  color: #3b4942;
+  font-size: 12px;
+}
+
+.dark .balance-area-card h3 {
+  color: #d7dfdb;
+}
+
+.balance-area-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 9px;
+}
+
+.balance-area-footer span {
+  color: #929c97;
+  font-size: 9px;
+}
+
+.balance-area-footer strong {
+  color: #52615a;
+  font-size: 10px;
+}
+
+.dark .balance-area-footer strong {
+  color: #c8d1cc;
+}
+
+.balance-week-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.balance-day-selector {
+  display: flex;
+  gap: 6px;
+  margin: 17px 0 20px;
+}
+
+.balance-day {
+  min-width: 38px;
+  height: 29px;
+  border: 1px solid #dfe7e2;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #89948f;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.balance-day:hover {
+  background: #f5f8f6;
+}
+
+.balance-day.active {
+  border-color: #628f70;
+  background: #628f70;
+  color: #ffffff;
+}
+
+.dark .balance-day {
+  border-color: #35413b;
+  background: #202824;
+  color: #929d97;
+}
+
+.dark .balance-day.active {
+  border-color: #6f9e7d;
+  background: #6f9e7d;
+  color: #ffffff;
+}
+
+.balance-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.balance-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.balance-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.balance-bar-label span {
+  color: #7f8b85;
+  font-size: 10px;
+}
+
+.balance-bar-label strong {
+  color: #55635c;
+  font-size: 10px;
+}
+
+.dark .balance-bar-label strong {
+  color: #cbd4cf;
+}
+
+.balance-tip {
+  display: flex;
+  gap: 11px;
+  padding: 12px 0;
+}
+
+.balance-tip + .balance-tip {
+  border-top: 1px solid #e8eeeb;
+}
+
+.dark .balance-tip + .balance-tip {
+  border-color: #303a36;
+}
+
+.balance-tip-number {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f1f4f1;
+  color: #698073;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.dark .balance-tip-number {
+  background: #2b342f;
+  color: #a0b8aa;
+}
+
+.balance-tip strong {
+  color: #46544d;
+  font-size: 11px;
+}
+
+.dark .balance-tip strong {
+  color: #d2dad6;
+}
+
+.balance-tip p {
+  margin: 4px 0 0;
+  color: #89948f;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.balance-insight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.balance-insight-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eeeaf5;
+  color: #7965a0;
+}
+
+.dark .balance-insight-icon {
+  background: #332e3f;
+  color: #b5a6d3;
+}
+
+.balance-insight-card > div:nth-child(2) {
+  flex: 1;
+}
+
+.balance-insight-card h3 {
+  margin: 5px 0 6px;
+  color: #394840;
+  font-size: 13px;
+}
+
+.dark .balance-insight-card h3 {
+  color: #dce4e0;
+}
+
+.balance-insight-card p {
+  max-width: 760px;
+  margin: 0;
+  color: #7f8b85;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .balance-overview-grid,
+  .balance-week-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .balance-area-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .balance-score-layout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .balance-area-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .balance-insight-card {
+    flex-wrap: wrap;
+  }
+
+  .balance-radar {
+    width: 190px;
+  }
+}

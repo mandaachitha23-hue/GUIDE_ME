@@ -1,0 +1,169 @@
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid #dfe7e2;
+  border-radius: 999px;
+  background: #f6f9f7;
+  color: #58665e;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.ui-chip-icon {
+  flex: 0 0 auto;
+}
+
+.ui-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sizes */
+
+.ui-chip-small {
+  min-height: 25px;
+  padding: 0 8px;
+  font-size: 10px;
+}
+
+.ui-chip-medium {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.ui-chip-large {
+  min-height: 35px;
+  padding: 0 13px;
+  font-size: 12px;
+}
+
+/* Variants */
+
+.ui-chip-default {
+  background: #f5f8f6;
+  border-color: #dfe7e2;
+  color: #5e6b64;
+}
+
+.ui-chip-success {
+  background: #edf6ef;
+  border-color: #d6e7da;
+  color: #55765e;
+}
+
+.ui-chip-warning {
+  background: #f8f4e9;
+  border-color: #e9dfc5;
+  color: #88764b;
+}
+
+.ui-chip-danger {
+  background: #f8efed;
+  border-color: #ead9d5;
+  color: #936159;
+}
+
+.ui-chip-info {
+  background: #eef4f7;
+  border-color: #d9e4e9;
+  color: #607b89;
+}
+
+.ui-chip-insight {
+  background: #f2eff8;
+  border-color: #e2dcef;
+  color: #706581;
+}
+
+/* Selected */
+
+.ui-chip-selected {
+  background: #526c5d;
+  border-color: #526c5d;
+  color: #ffffff;
+}
+
+/* Disabled */
+
+.ui-chip-disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Remove button */
+
+.ui-chip-remove {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-right: -4px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ui-chip-remove:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.ui-chip-remove:disabled {
+  cursor: not-allowed;
+}
+
+/* Dark mode */
+
+.dark .ui-chip-default {
+  background: #29322e;
+  border-color: #37423d;
+  color: #a7b2ac;
+}
+
+.dark .ui-chip-success {
+  background: #26362c;
+  border-color: #35483b;
+  color: #9db5a4;
+}
+
+.dark .ui-chip-warning {
+  background: #383329;
+  border-color: #4b4332;
+  color: #b9a675;
+}
+
+.dark .ui-chip-danger {
+  background: #382b29;
+  border-color: #493634;
+  color: #c59a91;
+}
+
+.dark .ui-chip-info {
+  background: #29343a;
+  border-color: #39474e;
+  color: #9eb4c0;
+}
+
+.dark .ui-chip-insight {
+  background: #322e3b;
+  border-color: #433e4e;
+  color: #aea2c2;
+}
+
+.dark .ui-chip-selected {
+  background: #718b7b;
+  border-color: #718b7b;
+  color: #ffffff;
+}
+
+.dark .ui-chip-remove:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}

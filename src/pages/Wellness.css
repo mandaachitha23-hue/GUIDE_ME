@@ -1,0 +1,537 @@
+.wellness-page {
+  width: 100%;
+}
+
+.wellness-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.wellness-overall-card {
+  min-height: 245px;
+}
+
+.wellness-overall-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.wellness-overall-content h2 {
+  margin: 8px 0 8px;
+  color: #25322d;
+  font-size: 25px;
+  letter-spacing: -0.025em;
+}
+
+.wellness-overall-content p {
+  max-width: 500px;
+  margin: 0;
+  color: #7d8984;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.dark .wellness-overall-content h2 {
+  color: #e6ece9;
+}
+
+.dark .wellness-overall-content p {
+  color: #8b9791;
+}
+
+.wellness-trend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 17px;
+  color: #4e8a67;
+  font-size: 12px;
+}
+
+.wellness-trend span {
+  color: #89948f;
+}
+
+.wellness-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #e8eeeb;
+}
+
+.dark .wellness-mini-stats {
+  border-color: #303a36;
+}
+
+.wellness-mini-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wellness-mini-stats span {
+  color: #89948f;
+  font-size: 10px;
+}
+
+.wellness-mini-stats strong {
+  color: #35433d;
+  font-size: 13px;
+}
+
+.dark .wellness-mini-stats strong {
+  color: #d8e0dc;
+}
+
+.recovery-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.recovery-score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 10px 0 15px;
+}
+
+.recovery-score strong {
+  color: #25322d;
+  font-size: 35px;
+  letter-spacing: -0.04em;
+}
+
+.recovery-score span {
+  color: #89948f;
+  font-size: 12px;
+}
+
+.dark .recovery-score strong {
+  color: #e6ece9;
+}
+
+.recovery-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  font-size: 11px;
+}
+
+.recovery-row span {
+  color: #89948f;
+}
+
+.recovery-row strong {
+  color: #45544d;
+}
+
+.dark .recovery-row strong {
+  color: #cbd4cf;
+}
+
+.recovery-tip {
+  margin: 18px 0 0;
+  padding-top: 15px;
+  border-top: 1px solid #e8eeeb;
+  color: #7d8984;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.dark .recovery-tip {
+  border-color: #303a36;
+  color: #8b9791;
+}
+
+.wellness-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.wellness-metric-card {
+  padding: 18px;
+  border: 1px solid #e3ebe6;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.dark .wellness-metric-card {
+  border-color: #303a36;
+  background: #202824;
+}
+
+.wellness-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wellness-metric-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #edf5f0;
+  color: #51876a;
+}
+
+.dark .wellness-metric-icon {
+  background: #29352f;
+  color: #91b7a0;
+}
+
+.wellness-status {
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.wellness-status.success {
+  background: #edf7f0;
+  color: #4f8b65;
+}
+
+.wellness-status.insight {
+  background: #f2eef9;
+  color: #7964a1;
+}
+
+.wellness-status.info {
+  background: #edf4f9;
+  color: #567d9b;
+}
+
+.dark .wellness-status.success {
+  background: #293c30;
+}
+
+.dark .wellness-status.insight {
+  background: #352f42;
+}
+
+.dark .wellness-status.info {
+  background: #2c3841;
+}
+
+.wellness-metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-top: 22px;
+}
+
+.wellness-metric-value strong {
+  color: #25322d;
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+
+.wellness-metric-value span {
+  color: #8b9691;
+  font-size: 11px;
+}
+
+.dark .wellness-metric-value strong {
+  color: #e6ece9;
+}
+
+.wellness-metric-card h3 {
+  margin: 7px 0 3px;
+  color: #394840;
+  font-size: 13px;
+}
+
+.dark .wellness-metric-card h3 {
+  color: #d5ddd9;
+}
+
+.wellness-metric-card p {
+  margin: 0 0 13px;
+  color: #8a9690;
+  font-size: 10px;
+}
+
+.wellness-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.wellness-week-chart {
+  display: flex;
+  min-height: 235px;
+  margin-top: 20px;
+}
+
+.wellness-chart-y {
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 27px;
+}
+
+.wellness-chart-y span {
+  color: #a0aaa5;
+  font-size: 9px;
+}
+
+.wellness-chart-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.wellness-chart-grid {
+  position: absolute;
+  inset: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wellness-chart-grid span {
+  display: block;
+  border-top: 1px dashed #e6ece9;
+}
+
+.dark .wellness-chart-grid span {
+  border-color: #303a36;
+}
+
+.wellness-chart-bars {
+  position: absolute;
+  inset: 0 0 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.wellness-bar-column {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.wellness-bar {
+  position: relative;
+  width: min(42px, 65%);
+  min-height: 8px;
+  border-radius: 7px 7px 3px 3px;
+  background: #b8d2c1;
+}
+
+.wellness-bar.current {
+  background: #679579;
+}
+
+.wellness-bar span {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #65736c;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.wellness-bar-column small {
+  position: absolute;
+  bottom: 0;
+  color: #8d9893;
+  font-size: 9px;
+}
+
+.stress-main {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 18px;
+}
+
+.stress-circle {
+  width: 105px;
+  height: 105px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 8px solid #d7eadc;
+  border-radius: 50%;
+}
+
+.dark .stress-circle {
+  border-color: #354a3b;
+}
+
+.stress-circle strong {
+  color: #4f8764;
+  font-size: 18px;
+}
+
+.stress-circle span {
+  color: #8b9691;
+  font-size: 9px;
+}
+
+.stress-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.stress-copy div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stress-copy span {
+  color: #8b9691;
+  font-size: 10px;
+}
+
+.stress-copy strong {
+  color: #394840;
+  font-size: 14px;
+}
+
+.dark .stress-copy strong {
+  color: #d5ddd9;
+}
+
+.stress-progress {
+  margin-top: 28px;
+}
+
+.stress-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #b7d8c0 0%,
+    #dce5b6 55%,
+    #e6c5c5 100%
+  );
+}
+
+.stress-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #5d8f6e;
+}
+
+.stress-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: #929c97;
+  font-size: 9px;
+}
+
+.wellness-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 0.75fr)) minmax(280px, 1.2fr);
+  gap: 16px;
+  padding-bottom: 25px;
+}
+
+.wellness-tip-card {
+  position: relative;
+}
+
+.tip-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: #f1eee8;
+  color: #8a7656;
+}
+
+.dark .tip-icon {
+  background: #38332b;
+  color: #c4aa7d;
+}
+
+.wellness-tip-card h3 {
+  margin: 7px 0 7px;
+  color: #35433d;
+  font-size: 15px;
+}
+
+.dark .wellness-tip-card h3 {
+  color: #dce4e0;
+}
+
+.wellness-tip-card p {
+  margin: 0 0 14px;
+  color: #7e8a85;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+@media (max-width: 1050px) {
+  .wellness-metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wellness-bottom-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wellness-tip-card {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 780px) {
+  .wellness-hero-grid,
+  .wellness-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wellness-overall-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .wellness-metric-grid,
+  .wellness-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wellness-tip-card {
+    grid-column: auto;
+  }
+
+  .wellness-mini-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stress-main {
+    gap: 18px;
+  }
+}

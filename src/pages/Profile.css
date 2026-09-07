@@ -1,0 +1,381 @@
+.profile-page {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.profile-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.profile-identity-card,
+.profile-score-card {
+  min-height: 210px;
+}
+
+.profile-identity-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-online-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  right: 4px;
+  bottom: 5px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #4f9f72;
+}
+
+.profile-identity {
+  flex: 1;
+}
+
+.profile-identity h2 {
+  margin: 0 0 5px;
+  font-size: 23px;
+  letter-spacing: -0.03em;
+  color: #23302b;
+}
+
+.profile-identity p {
+  margin: 0 0 11px;
+  color: #7b8782;
+  font-size: 14px;
+}
+
+.profile-score-card {
+  padding: 26px;
+}
+
+.profile-score-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.profile-card-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #87938e;
+}
+
+.profile-score-heading h3 {
+  margin: 0;
+  font-size: 35px;
+  letter-spacing: -0.05em;
+  color: #26342e;
+}
+
+.profile-score-heading h3 span {
+  font-size: 15px;
+  color: #9aa49f;
+  letter-spacing: 0;
+}
+
+.profile-score-icon,
+.personality-icon,
+.privacy-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  color: #4c8e6a;
+  background: #edf6f0;
+}
+
+.profile-score-track,
+.personality-track {
+  height: 7px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #edf0ee;
+}
+
+.profile-score-fill,
+.personality-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #5e9d76;
+}
+
+.profile-score-card p {
+  margin: 14px 0 13px;
+  color: #7c8783;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.profile-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #477e60;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  align-items: start;
+}
+
+.profile-main-column,
+.profile-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.personality-intro {
+  display: flex;
+  gap: 13px;
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #e7ece9;
+  border-radius: 14px;
+  background: #fafcfb;
+}
+
+.personality-intro strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #304039;
+  font-size: 14px;
+}
+
+.personality-intro p {
+  margin: 0;
+  color: #7e8984;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.personality-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.personality-row-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: #596660;
+  font-size: 13px;
+}
+
+.personality-row-top strong {
+  color: #304038;
+}
+
+.personality-track {
+  height: 6px;
+  margin-top: 0;
+}
+
+.profile-preference-list {
+  margin-top: 20px;
+}
+
+.profile-preference-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.profile-preference-row:last-child {
+  border-bottom: 0;
+}
+
+.profile-preference-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #f2f6f3;
+  color: #668274;
+}
+
+.profile-preference-content {
+  flex: 1;
+}
+
+.profile-preference-content strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #34423c;
+  font-size: 13px;
+}
+
+.profile-preference-content span {
+  display: block;
+  color: #89938f;
+  font-size: 11px;
+}
+
+.profile-save-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.profile-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #4b9369;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.routine-list {
+  display: grid;
+  margin-top: 17px;
+}
+
+.routine-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.routine-item:last-child {
+  border-bottom: 0;
+}
+
+.routine-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #f3f6f4;
+  color: #70857a;
+}
+
+.routine-item span,
+.routine-item strong {
+  display: block;
+}
+
+.routine-item span {
+  margin-bottom: 3px;
+  color: #98a19d;
+  font-size: 10px;
+}
+
+.routine-item strong {
+  color: #4a5751;
+  font-size: 12px;
+}
+
+.highlight-item {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0ee;
+  color: #63716a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.highlight-item:first-of-type {
+  margin-top: 8px;
+}
+
+.highlight-item:last-child {
+  border-bottom: 0;
+}
+
+.highlight-item svg {
+  flex-shrink: 0;
+  color: #5c9a73;
+  margin-top: 1px;
+}
+
+.profile-privacy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-privacy-card h3 {
+  margin: 0 0 5px;
+  color: #34413b;
+  font-size: 14px;
+}
+
+.profile-privacy-card p {
+  margin: 0;
+  color: #858f8b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.profile-privacy-card .profile-text-link {
+  margin-top: 3px;
+}
+
+@media (max-width: 900px) {
+  .profile-hero-grid,
+  .profile-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .profile-identity-card {
+    flex-wrap: wrap;
+  }
+
+  .profile-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-save-row {
+    justify-content: stretch;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
