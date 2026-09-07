@@ -1,0 +1,349 @@
+{% extends "layouts/dashboard_layout.html" %}
+
+{% block title %}Edit Profile - {{ app_name }}{% endblock %}
+{% block page_title %}Edit Profile{% endblock %}
+{% block page_subtitle %}Update your personal information and preferences.{% endblock %}
+
+{% block page_actions %}
+<button class="btn btn-outline" onclick="window.location.href='{{ url_for('profile.index') }}'">
+    <i class="bi bi-arrow-left me-1"></i> Cancel
+</button>
+<button class="btn btn-primary" form="profileForm" type="submit">
+    <i class="bi bi-check2 me-1"></i> Save Changes
+</button>
+{% endblock %}
+
+{% block page_styles %}
+<style>
+    .profile-edit-avatar {
+        text-align: center;
+        padding: 24px 0;
+    }
+    
+    .profile-edit-avatar img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--primary-color, #6366f1);
+        margin-bottom: 12px;
+    }
+    
+    .profile-edit-avatar .avatar-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+    }
+    
+    .profile-edit-avatar .avatar-actions .btn {
+        padding: 6px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+    }
+    
+    .profile-edit-avatar .avatar-actions .btn-outline-primary {
+        background: transparent;
+        border-color: var(--primary-color, #6366f1);
+        color: var(--primary-color, #6366f1);
+    }
+    
+    .profile-edit-avatar .avatar-actions .btn-outline-primary:hover {
+        background: var(--primary-color, #6366f1);
+        color: white;
+    }
+    
+    .profile-edit-avatar .avatar-actions .btn-outline-danger {
+        background: transparent;
+        border-color: #ef4444;
+        color: #ef4444;
+    }
+    
+    .profile-edit-avatar .avatar-actions .btn-outline-danger:hover {
+        background: #ef4444;
+        color: white;
+    }
+    
+    .profile-edit-form {
+        background: var(--card-bg, #ffffff);
+        border-radius: 16px;
+        padding: 32px;
+        border: 1px solid var(--border-color, #e5e7eb);
+    }
+    
+    .profile-edit-form .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .profile-edit-form label {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--text-color, #1a1a2e);
+        margin-bottom: 6px;
+        display: block;
+    }
+    
+    .profile-edit-form .form-text {
+        font-size: 13px;
+        color: var(--text-muted, #6c757d);
+        margin-top: 4px;
+    }
+    
+    .profile-edit-form .form-control {
+        border-radius: 10px;
+        padding: 10px 14px;
+        border: 1px solid var(--border-color, #e5e7eb);
+        background: var(--input-bg, #f8fafc);
+        transition: all 0.2s;
+        width: 100%;
+        font-size: 14px;
+        color: var(--text-color, #1a1a2e);
+        outline: none;
+    }
+    
+    .profile-edit-form .form-control:focus {
+        border-color: var(--primary-color, #6366f1);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        background: var(--card-bg, #ffffff);
+    }
+    
+    .profile-edit-form .form-control.is-invalid {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+    
+    .profile-edit-form .invalid-feedback {
+        font-size: 13px;
+        color: #ef4444;
+        margin-top: 4px;
+        display: none;
+    }
+    
+    .profile-edit-form .form-control.is-invalid + .invalid-feedback {
+        display: block;
+    }
+    
+    .profile-edit-form select.form-control {
+        appearance: auto;
+        -webkit-appearance: auto;
+        -moz-appearance: auto;
+    }
+    
+    .profile-edit-form textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+    
+    .text-end {
+        text-align: right;
+    }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="profile-edit-form" data-aos="fade-up">
+            <form id="profileForm" method="POST" action="{{ url_for('profile.edit') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <!-- Avatar -->
+                <div class="profile-edit-avatar">
+                    <img src="{{ user.avatar|default('https://ui-avatars.com/api/?name=' + user.name|urlencode + '&background=6366f1&color=fff&size=120') }}" 
+                         alt="{{ user.name|default('User') }}" 
+                         id="avatarPreview">
+                    <div class="avatar-actions">
+                        <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('avatarUpload').click()">
+                            <i class="bi bi-camera me-1"></i> Upload Photo
+                        </button>
+                        <button type="button" class="btn btn-outline-danger" onclick="resetAvatar()">
+                            <i class="bi bi-trash me-1"></i> Remove
+                        </button>
+                    </div>
+                    <input type="file" id="avatarUpload" accept="image/*" style="display:none;" onchange="previewAvatar(this)">
+                    <div class="form-text mt-2">Recommended: Square image, at least 200x200 pixels</div>
+                </div>
+                
+                <!-- Name -->
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" class="form-control" id="name" name="name" 
+                           value="{{ user.name|default('John Doe') }}" 
+                           required minlength="2" maxlength="50">
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                </div>
+                
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" 
+                           value="{{ user.email|default('john@example.com') }}" 
+                           required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                
+                <!-- Bio -->
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea class="form-control" id="bio" name="bio" rows="3" 
+                              placeholder="Tell us about yourself...">{{ user.bio|default('Wellness enthusiast dedicated to personal growth and mindful living.') }}</textarea>
+                    <div class="form-text">Brief description about yourself (max 200 characters).</div>
+                    <div class="text-end small text-muted" id="bioCount">0/200</div>
+                </div>
+                
+                <!-- Location -->
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" class="form-control" id="location" name="location" 
+                           value="{{ user.location|default('New York, USA') }}" 
+                           placeholder="City, Country">
+                </div>
+                
+                <!-- Timezone -->
+                <div class="form-group">
+                    <label for="timezone">Timezone</label>
+                    <select class="form-control" id="timezone" name="timezone">
+                        <option value="UTC-12">UTC-12: International Date Line West</option>
+                        <option value="UTC-11">UTC-11: Midway Island, Samoa</option>
+                        <option value="UTC-10">UTC-10: Hawaii</option>
+                        <option value="UTC-9">UTC-9: Alaska</option>
+                        <option value="UTC-8">UTC-8: Pacific Time (US & Canada)</option>
+                        <option value="UTC-7">UTC-7: Mountain Time (US & Canada)</option>
+                        <option value="UTC-6">UTC-6: Central Time (US & Canada)</option>
+                        <option value="UTC-5" selected>UTC-5: Eastern Time (US & Canada)</option>
+                        <option value="UTC-4">UTC-4: Atlantic Time (Canada)</option>
+                        <option value="UTC-3">UTC-3: Brazil, Buenos Aires</option>
+                        <option value="UTC-2">UTC-2: Mid-Atlantic</option>
+                        <option value="UTC-1">UTC-1: Azores, Cape Verde</option>
+                        <option value="UTC+0">UTC+0: London, Dublin</option>
+                        <option value="UTC+1">UTC+1: Paris, Berlin, Rome</option>
+                        <option value="UTC+2">UTC+2: Athens, Istanbul</option>
+                        <option value="UTC+3">UTC+3: Moscow, Nairobi</option>
+                        <option value="UTC+4">UTC+4: Dubai, Baku</option>
+                        <option value="UTC+5">UTC+5: Islamabad, Karachi</option>
+                        <option value="UTC+5:30">UTC+5:30: India</option>
+                        <option value="UTC+6">UTC+6: Dhaka, Almaty</option>
+                        <option value="UTC+7">UTC+7: Bangkok, Jakarta</option>
+                        <option value="UTC+8">UTC+8: Singapore, Hong Kong</option>
+                        <option value="UTC+9">UTC+9: Tokyo, Seoul</option>
+                        <option value="UTC+10">UTC+10: Sydney, Melbourne</option>
+                        <option value="UTC+11">UTC+11: Solomon Islands</option>
+                        <option value="UTC+12">UTC+12: Auckland, Wellington</option>
+                    </select>
+                </div>
+                
+                <!-- Submit (hidden, triggered by header button) -->
+                <button type="submit" style="display:none;"></button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // ===== BIO CHARACTER COUNT =====
+        const bio = document.getElementById('bio');
+        const bioCount = document.getElementById('bioCount');
+        
+        bio.addEventListener('input', function() {
+            const count = this.value.length;
+            bioCount.textContent = count + '/200';
+            if (count > 200) {
+                bioCount.style.color = '#ef4444';
+            } else {
+                bioCount.style.color = 'var(--text-muted, #6c757d)';
+            }
+        });
+        
+        // Trigger initial count
+        bio.dispatchEvent(new Event('input'));
+        
+        // ===== FORM VALIDATION =====
+        const form = document.getElementById('profileForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        
+        form.addEventListener('submit', function(e) {
+            let valid = true;
+            
+            // Validate name
+            if (nameInput.value.trim().length < 2) {
+                nameInput.classList.add('is-invalid');
+                valid = false;
+            } else {
+                nameInput.classList.remove('is-invalid');
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value)) {
+                emailInput.classList.add('is-invalid');
+                valid = false;
+            } else {
+                emailInput.classList.remove('is-invalid');
+            }
+            
+            if (!valid) {
+                e.preventDefault();
+                Toastify({
+                    text: '❌ Please fix the errors in the form',
+                    duration: 3000,
+                    style: {
+                        background: '#ef4444',
+                        borderRadius: '12px'
+                    }
+                }).showToast();
+            }
+        });
+        
+        // Clear validation on input
+        nameInput.addEventListener('input', function() {
+            this.classList.remove('is-invalid');
+        });
+        emailInput.addEventListener('input', function() {
+            this.classList.remove('is-invalid');
+        });
+    });
+    
+    // ===== AVATAR PREVIEW =====
+    function previewAvatar(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('avatarPreview').src = e.target.result;
+                Toastify({
+                    text: '✅ Avatar uploaded successfully',
+                    duration: 3000,
+                    style: {
+                        background: '#22c55e',
+                        borderRadius: '12px'
+                    }
+                }).showToast();
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    
+    // ===== RESET AVATAR =====
+    function resetAvatar() {
+        if (confirm('Remove your profile picture?')) {
+            const userName = '{{ user.name|urlencode }}';
+            document.getElementById('avatarPreview').src = 'https://ui-avatars.com/api/?name=' + userName + '&background=6366f1&color=fff&size=120';
+            document.getElementById('avatarUpload').value = '';
+            Toastify({
+                text: '🗑️ Avatar removed',
+                duration: 3000,
+                style: {
+                    background: '#eab308',
+                    borderRadius: '12px'
+                }
+            }).showToast();
+        }
+    }
+</script>
+{% endblock %}

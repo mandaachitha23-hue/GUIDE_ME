@@ -1,0 +1,567 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ app_name }} - AI-Powered Digital Wellness Platform{% endblock %}
+
+{% block styles %}
+<style>
+    /* Hero Section */
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 80px 0;
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        animation: float 20s ease-in-out infinite;
+    }
+    
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 50%;
+        animation: float 15s ease-in-out infinite reverse;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(30px, -30px) scale(1.1); }
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        color: white;
+    }
+    
+    .hero-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .hero-title {
+        font-size: 56px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 24px;
+        letter-spacing: -1.5px;
+    }
+    
+    .hero-title .highlight {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-subtitle {
+        font-size: 20px;
+        opacity: 0.85;
+        max-width: 540px;
+        line-height: 1.6;
+        margin-bottom: 32px;
+        font-weight: 300;
+    }
+    
+    .hero-actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+    }
+    
+    .btn-hero-primary {
+        padding: 14px 40px;
+        border-radius: 50px;
+        background: white;
+        color: #667eea;
+        font-weight: 600;
+        border: none;
+        font-size: 16px;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn-hero-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        color: #667eea;
+        text-decoration: none;
+    }
+    
+    .btn-hero-secondary {
+        padding: 14px 40px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 16px;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        backdrop-filter: blur(10px);
+    }
+    
+    .btn-hero-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .hero-stats {
+        display: flex;
+        gap: 48px;
+    }
+    
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .stat-number {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+    
+    .stat-label {
+        font-size: 14px;
+        opacity: 0.7;
+    }
+    
+    /* Features Section */
+    .features-section {
+        padding: 80px 0;
+        background: var(--section-bg, #f8fafc);
+    }
+    
+    .section-header {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto 48px;
+    }
+    
+    .section-tag {
+        display: inline-block;
+        padding: 4px 16px;
+        border-radius: 50px;
+        background: rgba(99, 102, 241, 0.1);
+        color: #6366f1;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+    
+    .section-title {
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--text-color, #1a1a2e);
+        letter-spacing: -1px;
+        margin-bottom: 16px;
+    }
+    
+    .section-subtitle {
+        font-size: 18px;
+        color: var(--text-muted, #6c757d);
+        line-height: 1.6;
+    }
+    
+    .feature-card {
+        padding: 32px;
+        border-radius: 20px;
+        background: var(--card-bg, white);
+        border: 1px solid var(--border-color, #e5e7eb);
+        transition: all 0.3s;
+        height: 100%;
+        text-align: center;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        border-color: #6366f1;
+    }
+    
+    .feature-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin: 0 auto 16px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+        color: #6366f1;
+    }
+    
+    .feature-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-color, #1a1a2e);
+        margin-bottom: 8px;
+    }
+    
+    .feature-desc {
+        font-size: 14px;
+        color: var(--text-muted, #6c757d);
+        line-height: 1.6;
+    }
+    
+    /* Disclaimer Section */
+    .disclaimer-section {
+        padding: 40px 0;
+        background: var(--disclaimer-bg, #fff5f5);
+        border-top: 1px solid var(--border-color, #fecaca);
+    }
+    
+    .disclaimer-content {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .disclaimer-icon {
+        font-size: 24px;
+        color: #ef4444;
+        flex-shrink: 0;
+        margin-top: 4px;
+    }
+    
+    .disclaimer-text {
+        font-size: 14px;
+        color: var(--text-muted, #6c757d);
+        line-height: 1.6;
+    }
+    
+    .disclaimer-text strong {
+        color: #dc2626;
+    }
+    
+    .disclaimer-text a {
+        color: #6366f1;
+        text-decoration: none;
+    }
+    
+    .disclaimer-text a:hover {
+        text-decoration: underline;
+    }
+    
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 36px;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+        }
+        .hero-stats {
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .stat-number {
+            font-size: 24px;
+        }
+        .section-title {
+            font-size: 28px;
+        }
+        .feature-card {
+            padding: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" id="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 hero-content">
+                <div class="hero-badge" data-aos="fade-up">
+                    <i class="bi bi-robot me-2"></i>
+                    AI-Powered Wellness Platform
+                </div>
+                <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+                    Your <span class="highlight">Digital Wellness</span><br>
+                    Companion
+                </h1>
+                <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                    GUIDE ME intelligently understands your physical wellness, 
+                    emotional state, behavioral patterns, and productivity to 
+                    provide personalized guidance for a balanced life.
+                </p>
+                <div class="hero-actions" data-aos="fade-up" data-aos-delay="300">
+                    <a href="{{ url_for('auth.register') }}" class="btn-hero-primary">
+                        <i class="bi bi-rocket-takeoff me-2"></i>
+                        Get Started Free
+                    </a>
+                    <a href="#features" class="btn-hero-secondary">
+                        <i class="bi bi-play-circle me-2"></i>
+                        Learn More
+                    </a>
+                </div>
+                <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">94%</span>
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">⭐ Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block" data-aos="fade-left" data-aos-delay="200">
+                <div id="hero-3d-container" style="height: 400px;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Features</span>
+            <h2 class="section-title">Everything You Need for Wellness</h2>
+            <p class="section-subtitle">
+                Comprehensive tools to monitor and improve your physical, 
+                emotional, and behavioral wellness.
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <h3 class="feature-title">Wellness Tracking</h3>
+                    <p class="feature-desc">
+                        Monitor your physical wellness, emotional state, 
+                        and lifestyle habits in real-time.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-emoji-smile"></i>
+                    </div>
+                    <h3 class="feature-title">Mood Analytics</h3>
+                    <p class="feature-desc">
+                        Understand your emotional patterns and get 
+                        insights to improve your mental wellbeing.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-keyboard"></i>
+                    </div>
+                    <h3 class="feature-title">Typing Behavior</h3>
+                    <p class="feature-desc">
+                        Analyze your typing patterns to detect stress, 
+                        fatigue, and engagement levels.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h3 class="feature-title">Productivity Insights</h3>
+                    <p class="feature-desc">
+                        Track your productivity patterns and get 
+                        recommendations to optimize your workflow.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+                    <h3 class="feature-title">Goal Management</h3>
+                    <p class="feature-desc">
+                        Set and track wellness goals with intelligent 
+                        recommendations and progress monitoring.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <h3 class="feature-title">AI Recommendations</h3>
+                    <p class="feature-desc">
+                        Receive personalized recommendations based on 
+                        your unique behavioral patterns and goals.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Disclaimer Section -->
+<section class="disclaimer-section">
+    <div class="container">
+        <div class="disclaimer-content">
+            <div class="disclaimer-icon">
+                <i class="bi bi-info-circle-fill"></i>
+            </div>
+            <div class="disclaimer-text">
+                <strong>Medical Disclaimer:</strong> 
+                GUIDE ME provides wellness insights and support, 
+                <strong>not medical or psychiatric diagnoses</strong>. 
+                The information provided is for educational and informational 
+                purposes only and should not be used as a substitute for 
+                professional medical advice, diagnosis, or treatment. 
+                Always consult with qualified healthcare professionals 
+                regarding your health. 
+                <a href="#" data-bs-toggle="modal" data-bs-target="#disclaimerModal">
+                    Learn more
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Disclaimer Modal -->
+<div class="modal fade" id="disclaimerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-info-circle me-2 text-warning"></i>
+                    Medical Disclaimer
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Purpose of GUIDE ME</h6>
+                <p>
+                    GUIDE ME is an AI-powered digital wellness platform designed to 
+                    provide insights and support for physical wellness, emotional state, 
+                    behavioral patterns, and productivity. The platform helps users 
+                    understand their wellness indicators and provides recommendations 
+                    for improvement.
+                </p>
+                
+                <h6 class="mt-4">Not a Medical Device</h6>
+                <p>
+                    <strong>GUIDE ME is NOT a medical device and does NOT diagnose, 
+                    treat, cure, or prevent any disease or medical condition.</strong> 
+                    The platform does not replace professional medical advice, 
+                    diagnosis, or treatment.
+                </p>
+                
+                <h6 class="mt-4">Consult Healthcare Professionals</h6>
+                <p>
+                    Always seek the advice of your physician or other qualified 
+                    health provider with any questions you may have regarding a 
+                    medical condition. Never disregard professional medical advice 
+                    or delay in seeking it because of something you have read or 
+                    seen on GUIDE ME.
+                </p>
+                
+                <h6 class="mt-4">No Emergency Support</h6>
+                <p>
+                    <strong>In case of a medical emergency, call your local 
+                    emergency number immediately.</strong> GUIDE ME is not a 
+                    crisis support service and does not provide emergency assistance.
+                </p>
+                
+                <div class="alert alert-warning mt-4">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>Remember:</strong> Your health and wellbeing are 
+                    important. Always consult qualified healthcare professionals 
+                    for medical advice.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                    <i class="bi bi-check2 me-2"></i>
+                    I Understand
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Initialize AOS animations
+    AOS.init({
+        duration: 800,
+        once: true,
+        easing: 'ease-out'
+    });
+    
+    // Hero 3D Animation (placeholder - will be replaced with Three.js)
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('hero-3d-container');
+        if (container) {
+            // Create a placeholder with animated gradient
+            container.innerHTML = `
+                <div style="width:100%;height:100%;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.1);">
+                    <div style="text-align:center;color:rgba(255,255,255,0.6);">
+                        <i class="bi bi-heart-pulse-fill" style="font-size:48px;display:block;margin-bottom:16px;"></i>
+                        <p style="font-size:14px;">Interactive 3D Wellness Visualization</p>
+                        <p style="font-size:12px;opacity:0.6;">Powered by Three.js</p>
+                    </div>
+                </div>
+            `;
+            
+            // Add a subtle pulse animation
+            const style = document.createElement('style');
+            style.textContent = `
+                #hero-3d-container div {
+                    animation: pulse-glow 3s ease-in-out infinite;
+                }
+                @keyframes pulse-glow {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0.7; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    });
+</script>
+{% endblock %}
