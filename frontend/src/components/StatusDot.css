@@ -1,0 +1,130 @@
+.ui-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+}
+
+.ui-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #9aa59f;
+}
+
+.ui-status-label {
+  color: #65726b;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Statuses */
+
+.ui-status-success .ui-status-dot {
+  background: #6e9479;
+}
+
+.ui-status-success .ui-status-label {
+  color: #557560;
+}
+
+.ui-status-warning .ui-status-dot {
+  background: #b39a61;
+}
+
+.ui-status-warning .ui-status-label {
+  color: #8b784c;
+}
+
+.ui-status-danger .ui-status-dot {
+  background: #b5766c;
+}
+
+.ui-status-danger .ui-status-label {
+  color: #915c54;
+}
+
+.ui-status-info .ui-status-dot {
+  background: #718b9c;
+}
+
+.ui-status-info .ui-status-label {
+  color: #607b8d;
+}
+
+.ui-status-default .ui-status-dot {
+  background: #98a39d;
+}
+
+/* Sizes */
+
+.ui-status-small {
+  gap: 5px;
+}
+
+.ui-status-small .ui-status-dot {
+  width: 6px;
+  height: 6px;
+  flex-basis: 6px;
+}
+
+.ui-status-small .ui-status-label {
+  font-size: 10px;
+}
+
+.ui-status-large {
+  gap: 8px;
+}
+
+.ui-status-large .ui-status-dot {
+  width: 10px;
+  height: 10px;
+  flex-basis: 10px;
+}
+
+.ui-status-large .ui-status-label {
+  font-size: 12px;
+}
+
+/* Pulse */
+
+.ui-status-pulse .ui-status-dot {
+  animation: ui-status-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ui-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+/* Dark mode */
+
+.dark .ui-status-label {
+  color: #a3aea8;
+}
+
+.dark .ui-status-success .ui-status-label {
+  color: #9eb7a5;
+}
+
+.dark .ui-status-warning .ui-status-label {
+  color: #b9a777;
+}
+
+.dark .ui-status-danger .ui-status-label {
+  color: #c59a91;
+}
+
+.dark .ui-status-info .ui-status-label {
+  color: #9cafbb;
+}

@@ -1,0 +1,128 @@
+.date-range-picker {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+
+.date-range-field {
+  min-width: 0;
+}
+
+.date-range-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #53615b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.date-range-input {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #dfe7e2;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #87938d;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.date-range-input:focus-within {
+  border-color: #91aa9e;
+  box-shadow: 0 0 0 3px rgba(145, 170, 158, 0.12);
+}
+
+.date-range-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #26332e;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.date-range-input input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+.date-range-separator {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  color: #8a9690;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.date-range-picker-small .date-range-input {
+  height: 36px;
+  padding: 0 9px;
+  border-radius: 9px;
+}
+
+.date-range-picker-small .date-range-separator {
+  height: 36px;
+}
+
+.date-range-picker-large .date-range-input {
+  height: 48px;
+  padding: 0 13px;
+  border-radius: 12px;
+}
+
+.date-range-picker-large .date-range-separator {
+  height: 48px;
+}
+
+.date-range-input input:disabled {
+  cursor: not-allowed;
+  color: #9ca7a2;
+}
+
+.date-range-picker:has(input:disabled) .date-range-input {
+  background: #f5f7f6;
+}
+
+.dark .date-range-field label {
+  color: #aeb9b4;
+}
+
+.dark .date-range-input {
+  border-color: #35413c;
+  background: #202824;
+  color: #8e9994;
+}
+
+.dark .date-range-input input {
+  color: #e4ebe7;
+}
+
+.dark .date-range-separator {
+  color: #7f8b85;
+}
+
+.dark .date-range-picker:has(input:disabled) .date-range-input {
+  background: #252d29;
+}
+
+@media (max-width: 520px) {
+  .date-range-picker {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .date-range-separator {
+    height: auto;
+    padding-left: 2px;
+  }
+}

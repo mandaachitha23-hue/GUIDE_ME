@@ -1,0 +1,135 @@
+.ui-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5ece8;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.ui-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ui-table th {
+  padding: 13px 16px;
+  background: #f7faf8;
+  border-bottom: 1px solid #e5ece8;
+  color: #7b8881;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ui-table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #edf1ef;
+  color: #46544d;
+  font-size: 12px;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+.ui-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ui-table-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ui-table-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-table-sortable:hover {
+  color: #536c5e;
+}
+
+.ui-table-sort-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.28;
+}
+
+.ui-table-sort-icon .visible {
+  opacity: 1;
+}
+
+.ui-table-hoverable tbody tr {
+  transition: background 0.16s ease;
+}
+
+.ui-table-hoverable tbody tr:hover {
+  background: #f8faf9;
+}
+
+.ui-table-empty {
+  padding: 34px 18px !important;
+  color: #8a9690 !important;
+  text-align: center;
+}
+
+.ui-table-compact .ui-table th {
+  padding: 10px 13px;
+}
+
+.ui-table-compact .ui-table td {
+  padding: 11px 13px;
+}
+
+/* Dark mode */
+
+.dark .ui-table-wrapper {
+  border-color: #303a36;
+  background: #202824;
+}
+
+.dark .ui-table th {
+  background: #252e2a;
+  border-color: #303a36;
+  color: #89958f;
+}
+
+.dark .ui-table td {
+  border-color: #303a36;
+  color: #b2bdb7;
+}
+
+.dark .ui-table-hoverable tbody tr:hover {
+  background: #252e2a;
+}
+
+.dark .ui-table-empty {
+  color: #858f8a !important;
+}
+
+.dark .ui-table-sortable:hover {
+  color: #b6c7bd;
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .ui-table {
+    min-width: 560px;
+  }
+
+  .ui-table th {
+    padding: 11px 12px;
+  }
+
+  .ui-table td {
+    padding: 13px 12px;
+  }
+}

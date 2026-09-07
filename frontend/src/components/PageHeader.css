@@ -1,0 +1,125 @@
+.page-header {
+  width: 100%;
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.page-header-between {
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.page-header-start {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.page-header-content {
+  min-width: 0;
+}
+
+.page-header-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #81908a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page-header-title {
+  margin: 0;
+  color: #25322d;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.page-header-description {
+  max-width: 650px;
+  margin: 8px 0 0;
+  color: #7d8984;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.page-header-action {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid #dce5df;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #52625a;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.page-header-action:hover {
+  background: #f6f9f7;
+  border-color: #cddbd3;
+}
+
+.page-header-action:active {
+  transform: translateY(1px);
+}
+
+.dark .page-header-eyebrow {
+  color: #84928c;
+}
+
+.dark .page-header-title {
+  color: #e6ece9;
+}
+
+.dark .page-header-description {
+  color: #8b9791;
+}
+
+.dark .page-header-action {
+  border-color: #35413c;
+  background: #202824;
+  color: #c0cac5;
+}
+
+.dark .page-header-action:hover {
+  background: #28312d;
+  border-color: #43504a;
+}
+
+@media (max-width: 640px) {
+  .page-header {
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .page-header-between {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-header-title {
+    font-size: 22px;
+  }
+
+  .page-header-description {
+    font-size: 12px;
+  }
+
+  .page-header-action {
+    width: 100%;
+    justify-content: center;
+  }
+}

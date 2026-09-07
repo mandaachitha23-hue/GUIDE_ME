@@ -1,0 +1,96 @@
+.ui-metric-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  border-radius: 999px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ui-metric-badge-icon {
+  flex: 0 0 auto;
+}
+
+.ui-metric-badge-value {
+  font-weight: 700;
+}
+
+.ui-metric-badge-label {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Sizes */
+
+.ui-metric-badge-small {
+  min-height: 22px;
+  padding: 0 7px;
+  font-size: 9px;
+}
+
+.ui-metric-badge-small .ui-metric-badge-icon {
+  width: 10px;
+  height: 10px;
+}
+
+.ui-metric-badge-medium {
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 10px;
+}
+
+.ui-metric-badge-medium .ui-metric-badge-icon {
+  width: 11px;
+  height: 11px;
+}
+
+.ui-metric-badge-large {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.ui-metric-badge-large .ui-metric-badge-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Positive */
+
+.ui-metric-badge-positive {
+  background: #edf6ef;
+  color: #55765e;
+}
+
+/* Negative */
+
+.ui-metric-badge-negative {
+  background: #f8efed;
+  color: #956158;
+}
+
+/* Neutral */
+
+.ui-metric-badge-neutral {
+  background: #f1f4f2;
+  color: #75817b;
+}
+
+/* Dark mode */
+
+.dark .ui-metric-badge-positive {
+  background: #26362c;
+  color: #9db7a5;
+}
+
+.dark .ui-metric-badge-negative {
+  background: #382b29;
+  color: #c59a91;
+}
+
+.dark .ui-metric-badge-neutral {
+  background: #2b332f;
+  color: #9aa59f;
+}

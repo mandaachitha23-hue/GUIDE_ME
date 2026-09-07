@@ -1,0 +1,143 @@
+.time-range-picker {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+
+.time-range-field {
+  min-width: 0;
+}
+
+.time-range-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #53615b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.time-input-wrap {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #dfe7e2;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #87938d;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.time-input-wrap:focus-within {
+  border-color: #91aa9e;
+  box-shadow: 0 0 0 3px rgba(145, 170, 158, 0.12);
+}
+
+.time-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #26332e;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.time-input-wrap input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+.time-range-separator {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a9690;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.time-range-picker-small .time-input-wrap {
+  height: 36px;
+  padding: 0 9px;
+  border-radius: 9px;
+}
+
+.time-range-picker-small .time-input-wrap input {
+  font-size: 12px;
+}
+
+.time-range-picker-small .time-range-separator {
+  height: 36px;
+}
+
+.time-range-picker-large .time-input-wrap {
+  height: 48px;
+  padding: 0 13px;
+  border-radius: 12px;
+}
+
+.time-range-picker-large .time-input-wrap input {
+  font-size: 14px;
+}
+
+.time-range-picker-large .time-range-separator {
+  height: 48px;
+}
+
+.time-input-wrap input:disabled {
+  cursor: not-allowed;
+  color: #9ca7a2;
+}
+
+.time-range-picker:has(input:disabled) .time-input-wrap {
+  background: #f5f7f6;
+  cursor: not-allowed;
+}
+
+.dark .time-range-field label {
+  color: #aeb9b4;
+}
+
+.dark .time-input-wrap {
+  border-color: #35413c;
+  background: #202824;
+  color: #8e9994;
+}
+
+.dark .time-input-wrap input {
+  color: #e4ebe7;
+}
+
+.dark .time-range-picker:has(input:disabled) .time-input-wrap {
+  background: #252d29;
+}
+
+.dark .time-range-separator {
+  color: #7f8b85;
+}
+
+@media (max-width: 520px) {
+  .time-range-picker {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .time-range-separator {
+    height: auto;
+    justify-content: flex-start;
+    padding-left: 2px;
+  }
+
+  .time-range-separator span::before {
+    content: "";
+  }
+}
